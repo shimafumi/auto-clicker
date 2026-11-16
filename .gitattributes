@@ -1,0 +1,4 @@
+* text=auto
+
+# バッチファイルは CRLF でないと cmd で誤動作することがあるため固定する
+*.bat text eol=crlf
