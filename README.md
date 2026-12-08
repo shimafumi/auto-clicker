@@ -36,7 +36,7 @@ py -m pip install pyautogui
      ```bash
      py ./auto-clicker.py
      ```
-3. 起動するとすぐに 1 回クリックし、以降 10 秒ごとにクリックします。
+3. 起動するとすぐに 1 回クリックし、以降は設定した間隔（既定は 10 秒）ごとにクリックします。
 
 ## 止め方
 
@@ -46,8 +46,25 @@ py -m pip install pyautogui
 
 ## 設定
 
-クリックの間隔は [auto-clicker.py](auto-clicker.py) の最後の行で指定しています（単位は秒）。
+クリックの間隔は、スクリプトと同じフォルダに置く `config.json` の `interval` で指定します（単位は秒。小数も指定できます）。
 
-```python
-auto_clicker(10)
+`config.json` は個人ごとの設定ファイルで、git の管理対象外です。見本の [config.example.json](config.example.json) をコピーして作成してください。
+
+PowerShell:
+```powershell
+Copy-Item .\config.example.json .\config.json
 ```
+
+Bash:
+```bash
+cp ./config.example.json ./config.json
+```
+
+```json
+{
+  "interval": 10
+}
+```
+
+- `config.json` がない場合や `interval` がない場合は 10 秒になります。
+- `interval` が正の数でない場合や JSON の書式が正しくない場合は、エラーメッセージを表示して終了します。

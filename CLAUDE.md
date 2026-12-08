@@ -26,7 +26,7 @@ py ./auto-clicker.py
 
 ## 構成と動作
 
-- [auto-clicker.py](auto-clicker.py) の `auto_clicker(interval)` が本体。クリック間隔は `__main__` でハードコード（10 秒）。
+- [auto-clicker.py](auto-clicker.py) の `auto_clicker(interval)` が本体。クリック間隔はスクリプトと同じフォルダの `config.json`（.gitignore 対象。見本は [config.example.json](config.example.json)）の `interval`（秒）から `load_interval()` で読み込む。ファイルやキーがなければ既定値 10 秒、不正な値なら `sys.exit` でエラー終了。
 - 停止条件は 2 つ:
   1. 待機中にマウス座標がクリック直後の位置から変化したら終了（0.1 秒ごとにポーリング）。
   2. Ctrl+C（`KeyboardInterrupt`）。

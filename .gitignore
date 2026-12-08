@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 
+# 個人設定（見本は config.example.json）
+config.json
+
 # 仮想環境
 .venv/
 venv/
